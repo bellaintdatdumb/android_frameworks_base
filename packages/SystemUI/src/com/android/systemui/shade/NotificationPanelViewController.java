@@ -1996,7 +1996,10 @@ public final class NotificationPanelViewController implements
             if (mNotificationStackScrollLayoutController.getView() != null
                     && mNotificationStackScrollLayoutController.getView()
                             .isLockscreenDrawerEnabled()) {
-                return Math.max(keyguardMaxHeight, mView.getHeight());
+                int nativeKeyguardHeight = minKeyguardPanelBottom
+                        + getKeyguardNotificationStaticPadding();
+                return Math.min(mView.getHeight(),
+                        Math.max(keyguardMaxHeight, nativeKeyguardHeight));
             }
             return keyguardMaxHeight;
         } else {
