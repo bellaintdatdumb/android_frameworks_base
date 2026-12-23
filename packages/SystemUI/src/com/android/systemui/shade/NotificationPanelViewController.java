@@ -3772,7 +3772,13 @@ public final class NotificationPanelViewController implements
                 fling(mUpdateFlingVelocity);
                 mUpdateFlingOnLayout = false;
             }
-            setIsFullWidth(mNotificationStackScrollLayoutController.getWidth() == mView.getWidth());
+            boolean isFullWidth =
+                    mNotificationStackScrollLayoutController.getWidth() == mView.getWidth()
+                    || (mNotificationStackScrollLayoutController.getView() != null
+                            && mNotificationStackScrollLayoutController.getView()
+                                    .isLockscreenDrawerEnabled()
+                            && !mSplitShadeEnabled);
+            setIsFullWidth(isFullWidth);
 
             int oldMaxHeight = mQsController.updateHeightsOnShadeLayoutChange();
             positionClockAndNotifications();
